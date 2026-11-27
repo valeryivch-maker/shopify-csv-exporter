@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopify Product CSV Exporter — Chrome Extension for E-Commerce Research</title>
+  <meta name="description" content="Export public Shopify store products, variants, SKUs, prices, and image URLs into a clean 18-column UTF-8 CSV file in one click.">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    .container { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+    header { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 16px 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 800; font-size: 16px; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+    .logo-dot { width: 10px; height: 10px; background: #16a34a; border-radius: 3px; display: inline-block; }
+    .nav-links { display: flex; gap: 18px; font-size: 13.5px; }
+    .nav-links a { color: #475569; text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: #0f172a; }
+
+    .hero { text-align: center; padding: 56px 0 44px; }
+    .pill { display: inline-block; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { font-size: 34px; font-weight: 800; line-height: 1.2; margin-bottom: 14px; color: #0f172a; }
+    .sub { font-size: 16.5px; color: #475569; max-width: 620px; margin: 0 auto 26px; }
+    .cta-group { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 700; font-size: 14.5px; text-decoration: none; transition: 0.15s; }
+    .btn-primary { background: #16a34a; color: #ffffff; }
+    .btn-primary:hover { background: #15803d; }
+    .btn-secondary { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
+    .btn-secondary:hover { background: #f1f5f9; }
+
+    .section { padding: 36px 0; }
+    h2 { font-size: 22px; font-weight: 800; margin-bottom: 18px; text-align: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; }
+    .card h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; color: #0f172a; }
+    .card p { font-size: 13.5px; color: #475569; }
+
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 680px; margin: 0 auto; }
+    .plan { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; }
+    .plan.pro { border: 2px solid #16a34a; position: relative; }
+    .plan-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #16a34a; letter-spacing: 0.04em; }
+    .plan-price { font-size: 28px; font-weight: 800; margin: 6px 0 14px; }
+    .plan-price span { font-size: 13px; font-weight: 500; color: #64748b; }
+    .plan ul { list-style: none; margin-bottom: 20px; }
+    .plan li { font-size: 13.5px; color: #334155; padding: 5px 0; border-bottom: 1px solid #f1f5f9; }
+    .plan li:last-child { border-bottom: none; }
+
+    .cols-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; font-size: 13px; color: #334155; }
+    .cols-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .col-tag { background: #f1f5f9; border: 1px solid #e2e8f0; padding: 4px 10px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+    footer { margin-top: 48px; padding: 24px 0; border-top: 1px solid #e2e8f0; text-align: center; font-size: 12.5px; color: #64748b; }
+    footer a { color: #475569; text-decoration: underline; }
+    .disclaimer { max-width: 680px; margin: 10px auto 0; font-size: 11.5px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="logo-dot"></span> Shopify Product CSV Exporter</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="pill">Chrome Extension • Manifest V3</div>
+    <h1>Export Public Shopify Catalogs to Clean CSV in One Click</h1>
+    <p class="sub">Extract products, all size/color variants, SKUs, prices, compare-at prices, stock availability, and high-res image URLs straight into an Excel-ready UTF-8 CSV file.</p>
+    <div class="cta-group">
+      <a href="#pricing" class="btn btn-primary">Get Started Free</a>
+      <a href="#columns" class="btn btn-secondary">View 18 CSV Columns</a>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <h2>Built for E-Commerce Research &amp; Catalog Audits</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1-Click Auto Pagination</h3>
+        <p>Automatically fetches multi-page public product feeds and expands every variant into its own structured row.</p>
+      </div>
+      <div class="card">
+        <h3>In-Stock Variant Filter</h3>
+        <p>Filter out sold-out items before downloading so your spreadsheet contains only currently available SKUs.</p>
+      </div>
+      <div class="card">
+        <h3>100% Local &amp; Private</h3>
+        <p>Runs completely inside your browser. No external servers, no account signup required, and zero browsing tracking.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="columns" class="section">
+    <div class="cols-box">
+      <strong>18 Structured Columns Included in Every Export (UTF-8 BOM):</strong>
+      <div class="cols-list">
+        <span class="col-tag">Handle</span>
+        <span class="col-tag">Title</span>
+        <span class="col-tag">Vendor</span>
+        <span class="col-tag">Product Type</span>
+        <span class="col-tag">Tags</span>
+        <span class="col-tag">Published At</span>
+        <span class="col-tag">Variant ID</span>
+        <span class="col-tag">Variant Title</span>
+        <span class="col-tag">SKU</span>
+        <span class="col-tag">Price</span>
+        <span class="col-tag">Compare At Price</span>
+        <span class="col-tag">Available</span>
+        <span class="col-tag">Option 1</span>
+        <span class="col-tag">Option 2</span>
+        <span class="col-tag">Option 3</span>
+        <span class="col-tag">Image URL</span>
+        <span class="col-tag">Product URL</span>
+        <span class="col-tag">Description</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <h2>Simple Freemium Pricing</h2>
+    <div class="pricing">
+      <div class="plan">
+        <div class="plan-tag">Free Plan</div>
+        <div class="plan-price">$0 <span>/ forever</span></div>
+        <ul>
+          <li>Up to 25 products per export</li>
+          <li>All variants for included products</li>
+          <li>In-stock filter toggle</li>
+          <li>All 18 CSV columns (UTF-8 BOM)</li>
+          <li>No signup required</li>
+        </ul>
+        <a href="#features" class="btn btn-secondary" style="width:100%;text-align:center;">Included in Extension</a>
+      </div>
+
+      <div class="plan pro">
+        <div class="plan-tag">Pro License</div>
+        <div class="plan-price">$9 <span>/ one-time payment</span></div>
+        <ul>
+          <li><strong>Unlimited products</strong> per export</li>
+          <li>Full multi-page store catalog extraction</li>
+          <li>In-stock filter toggle</li>
+          <li>Instant license key activation</li>
+          <li>Lifetime updates for v1.x</li>
+        </ul>
+        <a id="buy-pro-link" href="#pricing" class="btn btn-primary" style="width:100%;text-align:center;">Unlock Pro License</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div>
+      <a href="privacy.html">Privacy Policy</a> • Support: valeryivch.maker@gmail.com
+    </div>
+    <p class="disclaimer">
+      Shopify Product CSV Exporter only reads publicly accessible storefront product feeds and does not bypass password protection or private admin areas. Shopify is a trademark of Shopify Inc. This extension is an independent utility and is not affiliated with or endorsed by Shopify Inc.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
