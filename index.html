@@ -73,9 +73,11 @@
     <h1>Export Public Shopify Catalogs to Clean CSV in One Click</h1>
     <p class="sub">Extract products, all size/color variants, SKUs, prices, compare-at prices, stock availability, and high-res image URLs straight into an Excel-ready UTF-8 CSV file.</p>
     <div class="cta-group">
-      <a href="#pricing" class="btn btn-primary">Get Started Free</a>
+      <a id="cws-hero-link" href="#pricing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Add to Chrome — It's Free</a>
       <a href="#columns" class="btn btn-secondary">View 18 CSV Columns</a>
     </div>
+
+
   </section>
 
   <section id="features" class="section">
@@ -135,7 +137,9 @@
           <li>All 18 CSV columns (UTF-8 BOM)</li>
           <li>No signup required</li>
         </ul>
-        <a href="#features" class="btn btn-secondary" style="width:100%;text-align:center;">Included in Extension</a>
+        <a id="cws-free-link" href="#pricing" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;text-align:center;">Install Free Extension</a>
+
+
       </div>
 
       <div class="plan pro">
@@ -169,12 +173,18 @@
 
 <script>
   (function () {
-    const link = document.getElementById('buy-pro-link');
-    if (link) {
-      link.href = ['https://', 'valerywork.', 'gumroad.', 'com/l/', 'shopify-csv-pro'].join('');
+    const proLink = document.getElementById('buy-pro-link');
+    if (proLink) {
+      proLink.href = ['https://', 'valerywork.', 'gumroad.', 'com/l/', 'shopify-csv-pro'].join('');
     }
+    const cwsUrl = ['https://', 'chromewebstore.', 'google.', 'com/detail/', 'bjnhodofconbmhgjgifdaaehbijcijfe'].join('');
+    ['cws-hero-link', 'cws-free-link'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.href = cwsUrl;
+    });
   })();
 </script>
+
 </body>
 </html>
 
